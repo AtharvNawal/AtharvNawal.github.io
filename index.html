@@ -10,7 +10,13 @@
     <meta property="og:title" content="Atharv Nawal | Developer & ML Enthusiast">
     <meta property="og:description" content="Web, mobile and ML projects by Atharv Nawal, CSE VIT Pune '27. Open to work.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="image.png">
+    <meta property="og:image" content="https://atharvnawal.github.io/image.png">
+    <meta property="og:url" content="https://atharvnawal.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://atharvnawal.github.io/">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Atharv Nawal","url":"https://atharvnawal.github.io/","image":"https://atharvnawal.github.io/image.png","jobTitle":"Software Developer","alumniOf":"Vishwakarma Institute of Technology, Pune","sameAs":["https://github.com/AtharvNawal","https://www.linkedin.com/in/atharvnawal/"]}
+    </script>
     <meta name="theme-color" content="#5b3cf5">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%235b3cf5' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3EAN%3C/text%3E%3C/svg%3E">
 
@@ -1631,6 +1637,157 @@
         }
 
         /* =========================================================
+           LATEST ON GITHUB (filled live from the GitHub API)
+        ========================================================= */
+        .gh-latest {
+            margin-top: 80px;
+        }
+
+        .gh-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .gh-head h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gh-head p {
+            color: var(--muted);
+            font-size: .95rem;
+            margin-top: 4px;
+        }
+
+        .gh-live {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, .6);
+            animation: ghPulse 2s infinite;
+        }
+
+        @keyframes ghPulse {
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        .gh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .repo {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            text-decoration: none;
+            color: inherit;
+            transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+            animation: popIn .6s var(--ease) both;
+        }
+
+        .repo:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 25px 45px -25px rgba(var(--shadow), .3);
+        }
+
+        .repo-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .repo-name {
+            font: 600 1.05rem 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            word-break: break-word;
+        }
+
+        .repo-name i {
+            color: var(--accent);
+        }
+
+        .repo-new {
+            flex-shrink: 0;
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            background: var(--accent);
+            color: var(--on-accent);
+        }
+
+        .repo-desc {
+            flex-grow: 1;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .repo-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        .repo-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .repo-demo {
+            margin-left: auto;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .repo.skeleton {
+            min-height: 150px;
+            background: linear-gradient(90deg, var(--card) 25%, var(--bg-alt) 50%, var(--card) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: -200% 0; }
+        }
+
+        .gh-error {
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        /* =========================================================
            CERTIFICATIONS
         ========================================================= */
         .cert-list {
@@ -2713,6 +2870,21 @@
                     <a href="https://github.com/AtharvNawal/Automated-Guided-Vehicle" class="p-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
             </div>
+
+            <!-- Latest on GitHub: filled live from the GitHub API in the visitor's browser.
+                 Newest pushed repos first; forks, this site's repo and repos already linked above are skipped. -->
+            <div class="gh-latest" data-gh-user="AtharvNawal">
+                <div class="gh-head" data-reveal="up">
+                    <div>
+                        <h3><span class="gh-live" aria-hidden="true"></span> Latest on GitHub</h3>
+                        <p>Pulled live from my GitHub, newest work first.</p>
+                    </div>
+                    <a href="https://github.com/AtharvNawal?tab=repositories&amp;sort=updated" class="btn btn-outline" target="_blank" rel="noopener"><i class="fab fa-github"></i> All repositories</a>
+                </div>
+                <div class="gh-grid" aria-live="polite">
+                    <div class="repo skeleton"></div><div class="repo skeleton"></div><div class="repo skeleton"></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -3172,6 +3344,78 @@
                 grid.classList.remove("fading");
             }, reduceMotion ? 0 : 250);
         }));
+
+        /* ---------- Latest on GitHub ---------- */
+        (async function latestRepos() {
+            const box = $(".gh-latest");
+            if (!box) return;
+            const user = box.dataset.ghUser;
+            const out = $(".gh-grid", box);
+            const SHOW = 6, KEY = "gh-repos-" + user, TTL = 60 * 60 * 1000;
+            const langColors = { JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5", Java: "#b07219", C: "#555555", "C++": "#f34b7d", "C#": "#178600", Dart: "#00B4AB", HTML: "#e34c26", CSS: "#563d7c", R: "#198CE7", "Jupyter Notebook": "#DA5B0B", Kotlin: "#A97BFF", Swift: "#F05138", Go: "#00ADD8", Shell: "#89e051", PHP: "#4F5D95", Vue: "#41b883" };
+            const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            const ago = d => {
+                const days = Math.floor((Date.now() - new Date(d)) / 864e5);
+                if (days < 1) return "today";
+                if (days < 30) return days + (days === 1 ? " day ago" : " days ago");
+                const m = Math.floor(days / 30);
+                if (m < 12) return m + (m === 1 ? " month ago" : " months ago");
+                const y = Math.floor(m / 12);
+                return y + (y === 1 ? " year ago" : " years ago");
+            };
+            const pretty = n => n.replace(/[-_]+/g, " ");
+
+            let repos = null;
+            try {
+                const c = JSON.parse(localStorage.getItem(KEY) || "null");
+                if (c && Date.now() - c.t < TTL) repos = c.d;
+            } catch (e) {}
+            if (!repos) {
+                try {
+                    const r = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
+                    if (!r.ok) throw new Error(r.status);
+                    repos = (await r.json()).map(x => ({ name: x.name, desc: x.description, url: x.html_url, home: x.homepage, lang: x.language, stars: x.stargazers_count, fork: x.fork, archived: x.archived, pushed: x.pushed_at, created: x.created_at }));
+                    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: repos })); } catch (e) {}
+                } catch (e) {
+                    out.innerHTML = `<p class="gh-error">Couldn't reach GitHub right now. <a href="https://github.com/${user}" target="_blank" rel="noopener">See my repositories on GitHub</a>.</p>`;
+                    return;
+                }
+            }
+
+            // skip forks, archived repos, this site, the profile README and anything already featured above
+            const featured = new Set($$('.project a[href*="github.com/"]').map(a => a.href.replace(/\/+$/, "").split("/").pop().toLowerCase()));
+            const skip = new Set([user.toLowerCase(), (user + ".github.io").toLowerCase(), "github-readme-stats"]);
+            const list = repos
+                .filter(r => !r.fork && !r.archived && !skip.has(r.name.toLowerCase()) && !featured.has(r.name.toLowerCase()))
+                .sort((a, b) => new Date(b.pushed) - new Date(a.pushed))
+                .slice(0, SHOW);
+
+            if (!list.length) { box.remove(); return; }
+
+            out.innerHTML = list.map((r, i) => {
+                const isNew = Date.now() - new Date(r.created) < 60 * 864e5;
+                const home = r.home && /^https?:\/\//.test(r.home) ? `<a class="repo-demo" href="${esc(r.home)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live <i class="fas fa-arrow-up-right-from-square"></i></a>` : "";
+                return `<article class="repo" style="animation-delay:${i * 70}ms" tabindex="0" role="link" data-href="${esc(r.url)}" aria-label="${esc(r.name)} on GitHub">
+                    <div class="repo-top">
+                        <span class="repo-name"><i class="far fa-folder-open"></i>${esc(pretty(r.name))}</span>
+                        ${isNew ? '<span class="repo-new">New</span>' : ""}
+                    </div>
+                    <p class="repo-desc">${esc(r.desc || "No description yet. Open the repo to see the code.")}</p>
+                    <div class="repo-meta">
+                        ${r.lang ? `<span><i class="lang-dot" style="background:${langColors[r.lang] || "var(--accent)"}"></i>${esc(r.lang)}</span>` : ""}
+                        ${r.stars ? `<span><i class="far fa-star"></i>${r.stars}</span>` : ""}
+                        <span><i class="far fa-clock"></i>Updated ${ago(r.pushed)}</span>
+                        ${home}
+                    </div>
+                </article>`;
+            }).join("");
+
+            $$(".repo[data-href]", out).forEach(card => {
+                const open = () => window.open(card.dataset.href, "_blank", "noopener");
+                card.addEventListener("click", open);
+                card.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+            });
+        })();
 
         /* ---------- Contact form (opens email app) ---------- */
         $(".contact-form").addEventListener("submit", e => {
