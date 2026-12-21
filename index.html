@@ -17,8 +17,8 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Atharv Nawal","url":"https://atharvnawal.github.io/","image":"https://atharvnawal.github.io/image.png","jobTitle":"AI/ML Intern, Pure Soft Solutions LLP","alumniOf":"Vishwakarma Institute of Technology, Pune","sameAs":["https://github.com/AtharvNawal","https://www.linkedin.com/in/atharvnawal/"]}
     </script>
-    <meta name="theme-color" content="#4f6b4a">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%234f6b4a' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3EAN%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#2f5d46">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%232f5d46' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3EAN%3C/text%3E%3C/svg%3E">
 
     <!-- Apply the saved (or system) theme before anything paints, so there is no flash -->
     <script>
@@ -32,7 +32,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -40,39 +40,48 @@
            THEME TOKENS (light + dark)
         ========================================================= */
         :root {
-            --accent: #4f6b4a;
-            --accent-rgb: 79, 107, 74;
-            --accent-soft: #e2e9da;
+            --accent: #2f5d46;
+            --accent-rgb: 47, 93, 70;
+            --accent-2: #3b7055;
+            --accent-soft: #dfe8d6;
             --on-accent: #ffffff;
-            --ink: #1f241c;
-            --ink-2: #3a4135;
-            --muted: #6b6a5e;
-            --line: #e6dece;
-            --line-2: #dbd1bd;
-            --bg: #f6f1e7;
-            --bg-alt: #efe8da;
-            --card: #fbf8f2;
-            --nav-bg: rgba(246, 241, 231, .88);
-            --shadow: 45, 50, 35;
+            --gold: #c4953a;
+            --ink: #1b271f;
+            --ink-2: #33433a;
+            --muted: #6a6858;
+            --line: #e7dcc6;
+            --line-2: #dccfb5;
+            --bg: #f3eadb;
+            --bg-alt: rgba(236, 226, 205, .55);
+            --card: #fcf8f0;
+            --glow-1: rgba(196, 213, 182, .6);
+            --glow-2: rgba(232, 196, 128, .35);
+            --nav-bg: rgba(243, 234, 219, .82);
+            --shadow: 70, 60, 30;
+            --radius: 22px;
             --ease: cubic-bezier(.2, .65, .3, 1);
             --bounce: cubic-bezier(.34, 1.56, .64, 1);
             color-scheme: light;
         }
 
         :root[data-theme="dark"] {
-            --accent: #9db892;
-            --accent-rgb: 157, 184, 146;
-            --accent-soft: rgba(157, 184, 146, .14);
-            --on-accent: #151a13;
-            --ink: #efe9dc;
-            --ink-2: #d8d1c1;
-            --muted: #a3a593;
-            --line: #2a3027;
-            --line-2: #333a2f;
-            --bg: #151a13;
-            --bg-alt: #1a2018;
-            --card: #1f251c;
-            --nav-bg: rgba(21, 26, 19, .85);
+            --accent: #8fc0a1;
+            --accent-rgb: 143, 192, 161;
+            --accent-2: #a6d1b4;
+            --accent-soft: rgba(143, 192, 161, .14);
+            --on-accent: #101a14;
+            --gold: #d8ab55;
+            --ink: #f1eadb;
+            --ink-2: #d9d1bf;
+            --muted: #a7a894;
+            --line: #26342c;
+            --line-2: #2f3e35;
+            --bg: #111a15;
+            --bg-alt: rgba(22, 33, 27, .6);
+            --card: #18241d;
+            --glow-1: rgba(60, 110, 82, .28);
+            --glow-2: rgba(150, 115, 50, .14);
+            --nav-bg: rgba(17, 26, 21, .82);
             --shadow: 0, 0, 0;
             color-scheme: dark;
         }
@@ -2381,6 +2390,247 @@
                 transform: none !important;
             }
         }
+
+        /* =========================================================
+           SAGE & BEIGE THEME LAYER
+           Forest green on warm cream, serif display type, soft
+           rounded cards and gold accents. Remove this block to get
+           the flat, square look back.
+        ========================================================= */
+        body {
+            font-family: 'DM Sans', 'Inter', sans-serif;
+            background:
+                radial-gradient(1100px 700px at 100% 0%, var(--glow-1), transparent 60%),
+                radial-gradient(900px 650px at 0% 100%, var(--glow-2), transparent 60%),
+                var(--bg);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, .logo, .stat-num, .hello, .p-num, .s-num, .c-num {
+            font-family: 'Fraunces', Georgia, serif;
+            letter-spacing: -.015em;
+        }
+
+        h4, .btn, .filter, .field input, .field textarea, .section-label {
+            font-family: 'DM Sans', 'Inter', sans-serif;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        /* logo: green rounded tile like an app icon */
+        .logo {
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(160deg, var(--accent-2), var(--accent));
+            color: var(--on-accent);
+            box-shadow: 0 10px 24px -10px rgba(var(--accent-rgb), .7);
+        }
+
+        .theme-btn {
+            border-radius: 12px;
+            background: var(--card);
+        }
+
+        /* buttons */
+        .btn {
+            border-radius: 12px;
+        }
+
+        .btn-solid {
+            background: linear-gradient(180deg, var(--accent-2), var(--accent));
+            box-shadow: 0 14px 28px -14px rgba(var(--accent-rgb), .8);
+        }
+
+        .btn-outline {
+            background: var(--card);
+            border-color: var(--line-2);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+        }
+
+        /* hero */
+        .status-pill {
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border-color: transparent;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        .hero-name {
+            font-weight: 800;
+            font-size: clamp(3rem, 7vw, 5.2rem);
+            letter-spacing: -.03em;
+            color: var(--ink);
+        }
+
+        /* "Nawal" in green, like the two-tone headline */
+        .hero-name .char:nth-child(n + 8) {
+            color: var(--accent);
+        }
+
+        .hero-role {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink-2);
+        }
+
+        .email-box {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px -20px rgba(var(--shadow), .5);
+        }
+
+        .email-field {
+            background: var(--card);
+        }
+
+        .email-box .btn {
+            border-radius: 0;
+        }
+
+        .socials a {
+            border-radius: 12px;
+            background: var(--card);
+        }
+
+        .photo-frame {
+            border-radius: 32px;
+            border-color: rgba(var(--accent-rgb), .45);
+        }
+
+        .photo-box {
+            border-radius: 28px;
+        }
+
+        .photo-badge {
+            border-radius: 16px;
+            border: 1px solid var(--line);
+        }
+
+        .b-icon {
+            border-radius: 12px;
+        }
+
+        /* section headings: pill label + serif title with a green last word */
+        .section-label {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            letter-spacing: 2.5px;
+            font-size: .74rem;
+        }
+
+        .section-label::before {
+            display: none;
+        }
+
+        .section-title {
+            font-weight: 800;
+            letter-spacing: -.025em;
+        }
+
+        .section-title .w:last-child:not(:first-child) > span {
+            color: var(--accent);
+        }
+
+        /* cards */
+        .project,
+        .service,
+        .skill-group,
+        .t-item,
+        .contact-form,
+        .repo {
+            border-radius: var(--radius);
+            border-color: var(--line);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 24px 50px -36px rgba(var(--shadow), .45);
+        }
+
+        :root[data-theme="dark"] .project,
+        :root[data-theme="dark"] .service,
+        :root[data-theme="dark"] .skill-group,
+        :root[data-theme="dark"] .t-item,
+        :root[data-theme="dark"] .contact-form,
+        :root[data-theme="dark"] .repo {
+            box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .7);
+        }
+
+        .project::after {
+            display: none;
+        }
+
+        .about-facts .f-icon,
+        .s-icon,
+        .skill-group h3 i {
+            border-radius: 14px;
+        }
+
+        .chip,
+        .p-tags span,
+        .p-cat,
+        .t-date,
+        .repo-new {
+            border-radius: 999px;
+        }
+
+        .chip {
+            background: var(--card);
+        }
+
+        /* gold bullet dots */
+        .project ul li::marker,
+        .t-item ul li::marker {
+            color: var(--gold);
+        }
+
+        .t-item::before {
+            box-shadow: 0 0 0 5px var(--bg);
+        }
+
+        .filters {
+            border-radius: 16px;
+            background: var(--card);
+            border-color: var(--line);
+        }
+
+        .filter,
+        .filter-indicator {
+            border-radius: 11px;
+        }
+
+        .filter-indicator {
+            background: linear-gradient(180deg, var(--accent-2), var(--accent));
+        }
+
+        .cert {
+            border-radius: 14px;
+        }
+
+        .field input,
+        .field textarea {
+            border-radius: 12px;
+            background: var(--card);
+        }
+
+        .modal-content,
+        .toast {
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .marquee {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .marquee-item::after {
+            color: var(--gold);
+        }
     </style>
 </head>
 
@@ -3293,7 +3543,7 @@
             [...text].forEach((ch, i) => {
                 const s = document.createElement("span");
                 s.className = "char";
-                s.textContent = ch === " " ? " " : ch;
+                s.textContent = ch === " " ? "\u00a0" : ch;
                 s.style.setProperty("--i", i);
                 s.setAttribute("aria-hidden", "true");
                 s.addEventListener("mouseenter", () => {
