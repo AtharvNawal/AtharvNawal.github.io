@@ -25,7 +25,7 @@
         (function () {
             var t = null;
             try { t = localStorage.getItem("theme"); } catch (e) {}
-            if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            if (!t) t = "light"; // beige by default; dark mode only when chosen with the toggle
             document.documentElement.setAttribute("data-theme", t);
         })();
     </script>
@@ -40,23 +40,30 @@
            THEME TOKENS (light + dark)
         ========================================================= */
         :root {
-            --accent: #2f5d46;
-            --accent-rgb: 47, 93, 70;
-            --accent-2: #3b7055;
-            --accent-soft: #dfe8d6;
+            /* dark green: buttons, links, headings */
+            --accent: #2c5a43;
+            --accent-rgb: 44, 90, 67;
+            --accent-2: #386d52;
             --on-accent: #ffffff;
-            --gold: #c4953a;
-            --ink: #1b271f;
+            /* sage green: fills, pills, icons, highlights */
+            --sage: #a3b892;
+            --sage-rgb: 163, 184, 146;
+            --sage-deep: #7d9870;
+            --accent-soft: #d8e2c9;
+            --on-sage: #1f3d2e;
+            --gold: var(--sage-deep);
+            /* beige base */
+            --ink: #1c2a21;
             --ink-2: #33433a;
-            --muted: #6a6858;
-            --line: #e7dcc6;
-            --line-2: #dccfb5;
-            --bg: #f3eadb;
-            --bg-alt: rgba(236, 226, 205, .55);
-            --card: #fcf8f0;
-            --glow-1: rgba(196, 213, 182, .6);
-            --glow-2: rgba(232, 196, 128, .35);
-            --nav-bg: rgba(243, 234, 219, .82);
+            --muted: #6b6857;
+            --line: #e3d6bb;
+            --line-2: #d8c9aa;
+            --bg: #f1e6d0;
+            --bg-alt: rgba(232, 219, 192, .6);
+            --card: #faf4e7;
+            --glow-1: rgba(var(--sage-rgb), .45);
+            --glow-2: rgba(226, 204, 160, .5);
+            --nav-bg: rgba(241, 230, 208, .85);
             --shadow: 70, 60, 30;
             --radius: 22px;
             --ease: cubic-bezier(.2, .65, .3, 1);
@@ -65,12 +72,16 @@
         }
 
         :root[data-theme="dark"] {
-            --accent: #8fc0a1;
-            --accent-rgb: 143, 192, 161;
-            --accent-2: #a6d1b4;
-            --accent-soft: rgba(143, 192, 161, .14);
-            --on-accent: #101a14;
-            --gold: #d8ab55;
+            --accent: #a3c49a;
+            --accent-rgb: 163, 196, 154;
+            --accent-2: #b6d3ad;
+            --accent-soft: rgba(163, 196, 154, .16);
+            --on-accent: #10200f;
+            --sage: #4f6b4a;
+            --sage-rgb: 79, 107, 74;
+            --sage-deep: #a3b892;
+            --on-sage: #eef2e6;
+            --gold: var(--sage-deep);
             --ink: #f1eadb;
             --ink-2: #d9d1bf;
             --muted: #a7a894;
@@ -2630,6 +2641,133 @@
 
         .marquee-item::after {
             color: var(--gold);
+        }
+
+        /* ---------- sage green + dark green contrast on beige ---------- */
+        .section-label,
+        .status-pill,
+        .t-date,
+        .p-cat {
+            background: var(--sage);
+            color: var(--on-sage);
+        }
+
+        .chip {
+            background: var(--accent-soft);
+            border-color: rgba(var(--sage-rgb), .7);
+            color: var(--on-sage);
+        }
+
+        .p-tags span {
+            border-color: rgba(var(--sage-rgb), .8);
+            color: var(--accent);
+        }
+
+        .about-facts .f-icon,
+        .service .s-icon,
+        .skill-group h3 i,
+        .b-icon,
+        .contact-list .c-icon {
+            background: var(--sage);
+            color: var(--on-sage);
+        }
+
+        .contact-list .c-icon {
+            border-color: var(--sage-deep);
+        }
+
+        .photo-frame {
+            border-color: var(--sage);
+        }
+
+        .btn-outline {
+            border-color: var(--sage);
+        }
+
+        .timeline::before {
+            background: rgba(var(--sage-rgb), .55);
+        }
+
+        .t-item::before {
+            border-color: var(--accent);
+        }
+
+        .t-item.past::before {
+            background: var(--sage);
+            border-color: var(--sage-deep);
+        }
+
+        /* services and certificates fill with sage on hover */
+        .service::before,
+        .cert::before {
+            background: var(--sage);
+        }
+
+        .service:hover h3,
+        .service:hover p,
+        .service:hover .s-tools,
+        .cert:hover,
+        .cert:hover .c-num,
+        .cert:hover .c-issuer {
+            color: var(--on-sage);
+        }
+
+        .service:hover .s-icon {
+            background: var(--accent);
+            color: var(--on-accent);
+        }
+
+        .service:hover .s-num {
+            -webkit-text-stroke-color: var(--on-sage);
+        }
+
+        .stat-num {
+            color: var(--accent);
+        }
+
+        /* skills strip on a sage band */
+        .marquee {
+            background: var(--sage);
+            border-color: var(--sage-deep);
+        }
+
+        .marquee-item {
+            color: var(--on-sage);
+        }
+
+        .marquee-item:hover {
+            color: var(--accent);
+        }
+
+        .marquee-item::after {
+            color: var(--accent);
+        }
+
+        /* dark green footer */
+        footer {
+            background: #1f3d2e;
+            border-top: none;
+        }
+
+        footer p {
+            color: #d8e2c9;
+        }
+
+        footer .logo {
+            background: var(--sage);
+            color: #1f3d2e;
+        }
+
+        footer .socials a {
+            background: transparent;
+            border-color: rgba(216, 226, 201, .35);
+            color: #d8e2c9;
+        }
+
+        footer .socials a:hover {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #1f3d2e;
         }
     </style>
 </head>
