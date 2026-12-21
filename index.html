@@ -17,8 +17,8 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Atharv Nawal","url":"https://atharvnawal.github.io/","image":"https://atharvnawal.github.io/image.png","jobTitle":"AI/ML Intern, Pure Soft Solutions LLP","alumniOf":"Vishwakarma Institute of Technology, Pune","sameAs":["https://github.com/AtharvNawal","https://www.linkedin.com/in/atharvnawal/"]}
     </script>
-    <meta name="theme-color" content="#5b3cf5">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%235b3cf5' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3EAN%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#4f6b4a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%234f6b4a' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3EAN%3C/text%3E%3C/svg%3E">
 
     <!-- Apply the saved (or system) theme before anything paints, so there is no flash -->
     <script>
@@ -40,36 +40,39 @@
            THEME TOKENS (light + dark)
         ========================================================= */
         :root {
-            --accent: #5b3cf5;
-            --accent-soft: #efebff;
+            --accent: #4f6b4a;
+            --accent-rgb: 79, 107, 74;
+            --accent-soft: #e2e9da;
             --on-accent: #ffffff;
-            --ink: #121212;
-            --ink-2: #333640;
-            --muted: #666b78;
-            --line: #ececf1;
-            --line-2: #e3e3ea;
-            --bg: #ffffff;
-            --bg-alt: #f8f8fb;
-            --card: #ffffff;
-            --nav-bg: rgba(255, 255, 255, .88);
-            --shadow: 18, 18, 40;
+            --ink: #1f241c;
+            --ink-2: #3a4135;
+            --muted: #6b6a5e;
+            --line: #e6dece;
+            --line-2: #dbd1bd;
+            --bg: #f6f1e7;
+            --bg-alt: #efe8da;
+            --card: #fbf8f2;
+            --nav-bg: rgba(246, 241, 231, .88);
+            --shadow: 45, 50, 35;
             --ease: cubic-bezier(.2, .65, .3, 1);
             --bounce: cubic-bezier(.34, 1.56, .64, 1);
             color-scheme: light;
         }
 
         :root[data-theme="dark"] {
-            --accent: #7c63ff;
-            --accent-soft: rgba(124, 99, 255, .14);
-            --ink: #f2f2f7;
-            --ink-2: #d4d5de;
-            --muted: #9fa2b2;
-            --line: #262634;
-            --line-2: #2d2d3d;
-            --bg: #0d0d13;
-            --bg-alt: #13131b;
-            --card: #181822;
-            --nav-bg: rgba(13, 13, 19, .85);
+            --accent: #9db892;
+            --accent-rgb: 157, 184, 146;
+            --accent-soft: rgba(157, 184, 146, .14);
+            --on-accent: #151a13;
+            --ink: #efe9dc;
+            --ink-2: #d8d1c1;
+            --muted: #a3a593;
+            --line: #2a3027;
+            --line-2: #333a2f;
+            --bg: #151a13;
+            --bg-alt: #1a2018;
+            --card: #1f251c;
+            --nav-bg: rgba(21, 26, 19, .85);
             --shadow: 0, 0, 0;
             color-scheme: dark;
         }
@@ -246,7 +249,7 @@
             width: 60px;
             height: 60px;
             margin: -30px 0 0 -30px;
-            background: rgba(124, 99, 255, .12);
+            background: rgba(var(--accent-rgb), .12);
         }
 
         .cursor.click {
@@ -1178,8 +1181,8 @@
         }
 
         .service:hover .s-icon {
-            background: rgba(255, 255, 255, .18);
-            color: #fff;
+            background: color-mix(in srgb, var(--on-accent) 18%, transparent);
+            color: var(--on-accent);
             transform: rotateY(360deg);
         }
 
@@ -1220,11 +1223,11 @@
         .service:hover h3,
         .service:hover p,
         .service:hover .s-tools {
-            color: #fff;
+            color: var(--on-accent);
         }
 
         .service:hover .s-num {
-            -webkit-text-stroke-color: rgba(255, 255, 255, .5);
+            -webkit-text-stroke-color: color-mix(in srgb, var(--on-accent) 50%, transparent);
             transform: translateY(-4px);
         }
 
@@ -1245,7 +1248,7 @@
 
         .skill-group:hover {
             border-color: var(--accent);
-            box-shadow: 0 25px 50px -20px rgba(91, 60, 245, .3);
+            box-shadow: 0 25px 50px -20px rgba(var(--accent-rgb), .3);
         }
 
         .skill-group h3 {
@@ -1359,9 +1362,9 @@
         }
 
         @keyframes dotPulse {
-            0% { box-shadow: 0 0 0 0 rgba(124, 99, 255, .5); }
-            70% { box-shadow: 0 0 0 14px rgba(124, 99, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(124, 99, 255, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .5); }
+            70% { box-shadow: 0 0 0 14px rgba(var(--accent-rgb), 0); }
+            100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
         }
 
         .t-item:hover {
@@ -1846,7 +1849,7 @@
         }
 
         .cert:hover {
-            color: #fff;
+            color: var(--on-accent);
             padding-left: 28px;
         }
 
@@ -1872,7 +1875,7 @@
 
         .cert:hover .c-num,
         .cert:hover .c-issuer {
-            color: rgba(255, 255, 255, .85);
+            color: color-mix(in srgb, var(--on-accent) 85%, transparent);
         }
 
         .cert > i {
@@ -2209,7 +2212,7 @@
             place-items: center;
             border: none;
             background: var(--accent);
-            color: #fff;
+            color: var(--on-accent);
             font-size: 1rem;
             cursor: pointer;
             text-decoration: none;
